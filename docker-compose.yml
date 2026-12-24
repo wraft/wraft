@@ -16,8 +16,10 @@ services:
         SECRET_KEY_BASE: ${SECRET_KEY_BASE}
         SELF_HOSTED: ${SELF_HOSTED}
     environment:
+      BACKEND_URL: ${BACKEND_URL:-http://localhost:4000}
       CLOAK_KEY: ${CLOAK_KEY}
       DATABASE_URL: postgres://${DEV_DB_USERNAME}:${DEV_DB_PASSWORD}@db:5433/${DEV_DB_NAME}?ssl=false
+      FRONTEND_URL: ${FRONTEND_URL:-http://localhost:3200}
       GUARDIAN_KEY: ${GUARDIAN_KEY}
       S3_HOST: rustfs
       S3_PORT: 9000
@@ -37,6 +39,7 @@ services:
       SENTRY_DSN: ${SENTRY_DSN}
       TYPESENSE_API_KEY: ${TYPESENSE_API_KEY}
       TYPESENSE_HOST: typesense
+      WRAFT_HOSTNAME: ${WRAFT_HOSTNAME:-example.com}
       XELATEX_PATH: ${XELATEX_PATH}
     ports:
       - 4000:4000
